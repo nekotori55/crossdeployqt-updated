@@ -32,7 +32,6 @@
         isLinux = pkgs.stdenv.hostPlatform.isLinux;
 
         windowsTriple = "x86_64-w64-mingw32";
-        # mingw = pkgs.pkgsCross.mingwW64;
 
         mingw = (import nixpkgs) {
           localSystem = system;
@@ -63,7 +62,7 @@
           ]
           ++ lib.optionals isLinux [
             patchelf # Linux RUNPATH updates
-            pkgsCross.mingwW64.buildPackages.binutils # x86_64-w64-mingw32-objdump
+            mingw.buildPackages.binutils # x86_64-w64-mingw32-objdump
           ];
 
       in
@@ -74,7 +73,7 @@
             version = (self.rev or "dev");
             linuxExtraTools = lib.optionals isLinux [
               pkgs.patchelf
-              pkgs.pkgsCross.mingwW64.buildPackages.binutils # x86_64-w64-mingw32-objdump
+              mingw.buildPackages.binutils # x86_64-w64-mingw32-objdump
             ];
             # Tools needed by the program at runtime
             runtimeTools = [
@@ -110,7 +109,7 @@
               ]
               ++ lib.optionals isLinux [
                 "${pkgs.patchelf}/bin" # patchelf
-                "${pkgs.pkgsCross.mingwW64.buildPackages.binutils}/bin" # x86_64-w64-mingw32-objdump
+                "${mingw.buildPackages.binutils}/bin" # x86_64-w64-mingw32-objdump
               ]
             );
           in
